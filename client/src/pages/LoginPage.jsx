@@ -26,10 +26,12 @@ const LoginPage = () => {
     const [showPassword, setShowPassword] = useState(false);
     const [remember, setRemember] = useState(false);
     const [error, setError] = useState('');
+    const [success, setSuccess] = useState('');
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         setError('');
+        setSuccess('');
         
         // save email in local storage if remember is checked by user
         if (remember) {
@@ -54,7 +56,11 @@ const LoginPage = () => {
             const data = await response.json();
             localStorage.setItem('token', data.token);
             localStorage.setItem('username', data.username); // get the username for the user for dashboard greeting
-            navigate('/dashboard');
+            
+            setSuccess('Login successful! Redirecting to dashboard...');
+
+            // Let the user see the success message before going to the dashboard page
+            setTimeout(() => navigate('/dashboard'), 4000);
             
         } catch (error) {
             console.error('Error', error);
@@ -94,6 +100,7 @@ const LoginPage = () => {
         checkBox: 'h-6 w-6 accent-black',
         link: 'font-comic font-bold text-black underline hover:text-white',
         error: 'mb-6 rounded-lg border-4 border-black bg-white px-4 py-2 font-comic font-bold text-red-700',
+        success: 'mb-6 rounded-lg border-4 border-black bg-[#F7E96B] px-4 py-2 font-comic font-bold text-green',
     };
 
     return (
@@ -127,6 +134,7 @@ const LoginPage = () => {
                         <p className={comicWording.subText}>Log in to your Canon Vibes account</p> 
 
                         <form onSubmit={handleSubmit} className='w-full'>
+                            {success && <p role='status' className={formStyles.success}>{success}</p>}
                             {error && <p role='alert' className={formStyles.error}>OOPS! {error}</p>}
 
                             <div className='mb-6'>
