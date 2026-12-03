@@ -71,6 +71,7 @@ const RegisterPage = () => {
         topRightPanel: 'flex min-h-45 flex-col items-center justify-center gap-4 rounded-lg bg-[#A2D2FF] border-5 border-black px-8 py-10 sm:flex-row lg:col-span-3',
         mainLeftSection: 'flex flex-col justify-center rounded-[28px] bg-[#A2D2FF] border-5 border-black shadow-[3px_3px_0_#111] p-9 lg:col-span-3',
         mainRightSection: 'flex flex-col items-center justify-center gap-8 rounded-lg bg-[#FFC8DD] border-5 border-black lg:col-span-3',
+        footerPanel: 'flex flex-col items-center justify-between gap-3 rounded-lg bg-[#BDE0FE] border-5 border-black px-8 py-5 sm:flex-row lg:col-span-6'
     };
 
     const comicWording = {
@@ -208,6 +209,16 @@ const RegisterPage = () => {
                         </SpeechBubble>
                         <img src={happyHerbie} alt='Herbie' className='h-80 w-80'/>
                     </div>
+
+                    {/* footer panel */}
+                    <footer className={comicPanels.footerPanel}>
+                        <p className='font-sans text-black'>© 2026 Canon Vibes</p>
+                        <nav className='flex gap-6 font-sans font-bold text-black'>
+                            <Link to='/' className='underline'>About</Link>
+                            <Link to='/' className='underline'>Privacy</Link>
+                            <Link to='/' className='underline'>Contact</Link>
+                        </nav>
+                    </footer>
 
                 </div>
             </div>
