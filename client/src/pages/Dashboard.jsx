@@ -1,7 +1,15 @@
 import React, {useState, useEffect} from 'react';
 import CardPreview from '../components/CardPreview'; 
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link} from 'react-router-dom';
 import canonBurst from '../assets/canon-vibes-burst.svg';
+import SpeechBubble from '../components/SpeechBubble.jsx';
+
+const dashboardNavItems = [
+    {Label: "Profile", to: "/"},
+    {Label: "Dashboard", to: "/dashboard"},
+    {Label: "Create", to: "/create"},
+    {Label: "My Cards", to: "/"},
+]
 
 const DashboardPage = () => {
     // create a state variable with a empty array 
@@ -43,15 +51,19 @@ const DashboardPage = () => {
     };
 
     const comicPanels = {
-        topLeftPanel: 'relative flex min-h-45 h-55 flex-col items-center justify-center rounded-lg bg-[#CDB4DB] border-5 border-black px-8 py-10 sm:col-span-4'
+        topLeftPanel: 'relative flex min-h-45 h-55 flex-col items-center justify-center rounded-lg bg-[#CDB4DB] border-5 border-black px-8 py-10 sm:col-span-4',
+        topRightPanel: 'flex min-h-45 flex-col flex-wrap items-center justify-center gap-4 rounded-lg bg-[#A2D2FF] border-5 border-black gap-x-4 gap-y-3 sm:flex-row lg:col-span-3'
     };
 
     const comicWording = {
-        appTitle: 'relative z-10 -rotate-20 font-comic text-6xl text-white [-webkit-text-stroke:2px_black] text-shadow-[5px_5px_0_#000]'
+        appTitle: 'relative z-10 -rotate-20 font-comic text-6xl text-white [-webkit-text-stroke:2px_black] text-shadow-[5px_5px_0_#000]',
+        navText: 'text-3xl font-comic text-white transition-colors group-hover:text-black group-focus-within:text-black after:absolute after:inset-0 after:content-[""]',
+        navHoverLinks: 'group relative transition duration-200 ease-out motion-safe:hover:transition-y-1 motion-safe:hover:scale-110 motion-safe:focus-within:scale-110 motion-safe:active:scale-95'
     };
 
     const formStyles = {
-        titleBurst: 'absolute inset-0 h-55 w-full scale-96 object-contain'
+        titleBurst: 'absolute inset-0 h-55 w-full scale-96 object-contain',
+        link: 'font-comic font-bold text-black underline hover:text-white'
     };
 
   return (
@@ -63,9 +75,21 @@ const DashboardPage = () => {
           <div className={comicPanels.topLeftPanel}>
               <img src={canonBurst} alt="" className={formStyles.titleBurst}/>
               <p className={comicWording.appTitle}>
-                  Canon Vibes</p>
+                  Dashboard</p>
           </div>
 
+          {/* top right panel, navigation links */}
+          <div className={comicPanels.topRightPanel}>
+              {dashboardNavItems.map((x) => (
+                  <div key={x.Label} className={comicWording.navHoverLinks}>
+                      <SpeechBubble padding='px-6 py-4'>
+                          <Link to={x.to} className={comicWording.navText}>
+                              {x.Label}
+                          </Link>
+                      </SpeechBubble>
+                  </div>
+              ))}
+          </div>
 
           <button onClick={() => navigate('/create')}>Create a Card</button>
 

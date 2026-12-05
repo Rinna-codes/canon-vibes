@@ -4,7 +4,7 @@ import canonBurst from '../assets/canon-vibes-burst.svg';
 import herbie from '../assets/herbieHead.svg';
 import SpeechBubble from '../components/SpeechBubble.jsx';
 
-const navItems = [
+const loginnNavItems = [
     {Label: "Home", to: "/"},
     {Label: "Register", to: "/register"},
     {Label: "About", to: "/"}, // TODO: Consider changing last navigation link to a more appropriate page, such as a contact page or FAQ page.
@@ -117,7 +117,7 @@ const LoginPage = () => {
 
                     {/* top right panel, navigation header*/}
                     <div className={comicPanels.topRightPanel}>
-                        {navItems.map((x) => (
+                        {loginNavItems.map((x) => (
                             <div key={x.Label} className={comicWording.navHoverLinks}>
                                 <SpeechBubble>
                                     <Link to={x.to} className={comicWording.navText}>

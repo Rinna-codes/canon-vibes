@@ -4,11 +4,12 @@ import canonBurst from '../assets/canon-vibes-burst.svg';
 import SpeechBubble from '../components/SpeechBubble.jsx';
 import happyHerbie from '../assets/herbieHappy.svg';
 
-const navItems = [
+const registerNavItems = [
     {Label: "Home", to: "/"},
     {Label: "Login", to: "/login"},
     {Label: "About", to: "/"},
 ]
+
 const RegisterPage = () => {
     // declare the form fields with useState and useNavigate
     // after a successful registration, send the user to the login page
@@ -105,9 +106,8 @@ const RegisterPage = () => {
                     </div>
 
                     {/* top right panel, navigation links */}
-                    {/*TODO: Add hover effects/animation for the navigation speech bubbles*/}
                     <div className={comicPanels.topRightPanel}>
-                        {navItems.map((x) => (
+                        {registerNavItems.map((x) => (
                             <div key={x.Label} className={comicWording.navHoverLinks}>
                                 <SpeechBubble>
                                     <Link to={x.to} className={comicWording.navText}>
