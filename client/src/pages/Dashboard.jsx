@@ -4,6 +4,7 @@ import { useNavigate, Link} from 'react-router-dom';
 import canonBurst from '../assets/canon-vibes-burst.svg';
 import SpeechBubble from '../components/SpeechBubble.jsx';
 
+// TODO: Need to create profile and card page and add to dashboard navigation links
 const dashboardNavItems = [
     {Label: "Profile", to: "/"},
     {Label: "Dashboard", to: "/dashboard"},
