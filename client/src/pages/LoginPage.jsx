@@ -4,7 +4,7 @@ import canonBurst from '../assets/canon-vibes-burst.svg';
 import herbie from '../assets/herbieHead.svg';
 import SpeechBubble from '../components/SpeechBubble.jsx';
 
-const loginnNavItems = [
+const loginNavItems = [
     {Label: "Home", to: "/"},
     {Label: "Register", to: "/register"},
     {Label: "About", to: "/"}, // TODO: Consider changing last navigation link to a more appropriate page, such as a contact page or FAQ page.
