@@ -53,7 +53,8 @@ const DashboardPage = () => {
 
     const comicPanels = {
         topLeftPanel: 'relative flex min-h-45 h-55 flex-col items-center justify-center rounded-lg bg-[#CDB4DB] border-5 border-black px-8 py-10 sm:col-span-4',
-        topRightPanel: 'flex min-h-45 flex-col flex-wrap items-center justify-center gap-4 rounded-lg bg-[#A2D2FF] border-5 border-black gap-x-4 gap-y-3 sm:flex-row lg:col-span-3'
+        topRightPanel: 'flex min-h-45 flex-col flex-wrap items-center justify-center gap-4 rounded-lg bg-[#A2D2FF] border-5 border-black gap-x-4 gap-y-3 sm:flex-row lg:col-span-3',
+        cardCreationPanel: 'relative flex min-h-45 h-70 flex-col items-center justify-center rounded-lg bg-[#FFC8DD] border-5 border-black px-8 py-10 sm:col-span-5'
     };
 
     const comicWording = {
@@ -92,7 +93,10 @@ const DashboardPage = () => {
               ))}
           </div>
 
-          <button onClick={() => navigate('/create')}>Create a Card</button>
+          {/*Card creation panel*/}
+          <div className={comicPanels.cardCreationPanel}>
+              <button onClick={() => navigate('/create')}>Create a Card</button>
+          </div>
 
           {cards.map(card => (
               <CardPreview key={card._id} card={card} onDelete={() => setRefresh(prev => prev + 1)}/> // passs functions and card object as prop
