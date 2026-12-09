@@ -60,7 +60,9 @@ const DashboardPage = () => {
     const comicWording = {
         appTitle: 'relative z-10 -rotate-20 font-comic text-6xl text-white [-webkit-text-stroke:2px_black] text-shadow-[5px_5px_0_#000]',
         navText: 'text-3xl font-comic text-white transition-colors group-hover:text-black group-focus-within:text-black after:absolute after:inset-0 after:content-[""]',
-        navHoverLinks: 'group relative transition duration-200 ease-out motion-safe:hover:transition-y-1 motion-safe:hover:scale-110 motion-safe:focus-within:scale-110 motion-safe:active:scale-95'
+        navHoverLinks: 'group relative transition duration-200 ease-out motion-safe:hover:transition-y-1 motion-safe:hover:scale-110 motion-safe:focus-within:scale-110 motion-safe:active:scale-95',
+        cardCreationHeader: 'mb-6 my-3 text-5xl font-comic text-black',
+        subText: 'mt-1 mb-8 font-sans text-base text-black/80',
     };
 
     const formStyles = {
@@ -95,7 +97,9 @@ const DashboardPage = () => {
 
           {/*Card creation panel*/}
           <div className={comicPanels.cardCreationPanel}>
-              <button onClick={() => navigate('/create')}>Create a Card</button>
+            <hi className={comicWording.cardCreationHeader}>Welcome Back, {localStorage.getItem('username')}!</hi>
+            <p className={comicWording.subText}>Your cannons are humming. Ready for the next issue?</p>  
+            <button onClick={() => navigate('/create')}>Create a Card</button>
           </div>
 
           {cards.map(card => (
