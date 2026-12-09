@@ -67,7 +67,8 @@ const DashboardPage = () => {
 
     const formStyles = {
         titleBurst: 'absolute inset-0 h-55 w-full scale-96 object-contain',
-        link: 'font-comic font-bold text-black underline hover:text-white'
+        link: 'font-comic font-bold text-black underline hover:text-white',
+        success: 'mb-6 rounded-lg border-4 border-black bg-[#F7E96B] px-4 py-2 font-comic font-bold text-black text-3xl'
     };
 
   return (
@@ -99,7 +100,7 @@ const DashboardPage = () => {
           <div className={comicPanels.cardCreationPanel}>
             <hi className={comicWording.cardCreationHeader}>Welcome Back, {localStorage.getItem('username')}!</hi>
             <p className={comicWording.subText}>Your cannons are humming. Ready for the next issue?</p>  
-            <button onClick={() => navigate('/create')}>Create a Card</button>
+            <button className={formStyles.success} onClick={() => navigate('/create')}>Create a Soundtrack Card</button>
           </div>
 
           {cards.map(card => (

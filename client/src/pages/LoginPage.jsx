@@ -100,7 +100,7 @@ const LoginPage = () => {
         checkBox: 'h-6 w-6 accent-black',
         link: 'font-comic font-bold text-black underline hover:text-white',
         error: 'mb-6 rounded-lg border-4 border-black bg-white px-4 py-2 font-comic font-bold text-red-700',
-        success: 'mb-6 rounded-lg border-4 border-black bg-[#F7E96B] px-4 py-2 font-comic font-bold text-green',
+        success: 'mb-6 rounded-lg border-4 border-black bg-[#F7E96B] px-4 py-2 font-comic font-bold text-black',
     };
 
     return (
