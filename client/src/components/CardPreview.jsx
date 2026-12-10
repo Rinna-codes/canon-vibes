@@ -22,7 +22,7 @@ const CardPreview = ({card, onDelete}) => {
                 throw new Error('Failed to delete card');
             }
 
-            const data = await response.json();
+            await response.json();
             onDelete();
         } catch (error) {
             console.error(error);
@@ -31,8 +31,8 @@ const CardPreview = ({card, onDelete}) => {
 
     return (
         <div onClick= {() => navigate(`/cards/${card._id}`)} 
-        style = {{cursor : 'pointer'}}
-        >
+        style = {{cursor : 'pointer'}}>
+
             <h1>{card.superheroName}</h1>
             <button onClick={(e) => {
                 e.stopPropagation(); // stops from occuring when card is clicked on
