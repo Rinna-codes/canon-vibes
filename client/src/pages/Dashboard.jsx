@@ -52,10 +52,10 @@ const DashboardPage = () => {
   };
 
   const comicPanels = {
-      pageTitlePanel: 'relative flex min-h-45 h-55 flex-col items-center justify-center rounded-lg bg-[#CDB4DB] border-5 border-black px-8 py-10 sm:col-span-4',
-      navHeaderPanel: 'flex min-h-45 flex-col flex-wrap items-center justify-center gap-4 rounded-lg bg-[#A2D2FF] border-5 border-black gap-x-4 gap-y-3 sm:flex-row lg:col-span-3',
-      cardCreationPanel: 'relative flex min-h-45 h-70 flex-col items-center justify-center rounded-lg bg-[#FFC8DD] border-5 border-black px-8 py-10 sm:col-span-5',
-      cardCollectionPanel: 'flex flex-row justify-center rounded-[28px] bg-[#A2D2FF] border-5 border-black shadow-[3px_3px_0_#111] gap-5 p-9 lg:col-span-5'
+      pageTitlePanel: 'relative flex min-h-45 h-55 flex-col items-center justify-center rounded-lg bg-[#CDB4DB] border-5 border-black shadow-[3px_3px_0_#111] px-8 py-10 sm:col-span-4',
+      navHeaderPanel: 'flex min-h-45 flex-col flex-wrap items-center justify-center gap-4 rounded-lg bg-[#A2D2FF] border-5 border-black shadow-[3px_3px_0_#111] gap-x-4 gap-y-3 sm:flex-row lg:col-span-3',
+      cardCreationPanel: 'relative flex min-h-45 h-70 flex-col items-center justify-center rounded-lg bg-[#FFC8DD] border-5 border-black shadow-[3px_3px_0_#111] px-8 py-10 sm:col-span-5',
+      cardCollectionPanel: 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 place-item-center rounded-[28px] bg-[#A2D2FF] border-5 border-black shadow-[3px_3px_0_#111] gap-5 p-9 lg:col-span-5'
   };
 
   const comicWording = {
@@ -109,7 +109,6 @@ const DashboardPage = () => {
             {cards.slice(0, 6).map(card => (
               // passs functions and card object as prop
               <CardPreview key={card._id} card={card} onDelete={() => setRefresh(prev => prev + 1)}/>))}
-
           </div>
 
           <p>You currently have {cards.length} Soundtrack Card(s)</p>
