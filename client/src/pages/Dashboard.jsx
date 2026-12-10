@@ -52,10 +52,10 @@ const DashboardPage = () => {
   };
 
   const comicPanels = {
-      topLeftPanel: 'relative flex min-h-45 h-55 flex-col items-center justify-center rounded-lg bg-[#CDB4DB] border-5 border-black px-8 py-10 sm:col-span-4',
-      topRightPanel: 'flex min-h-45 flex-col flex-wrap items-center justify-center gap-4 rounded-lg bg-[#A2D2FF] border-5 border-black gap-x-4 gap-y-3 sm:flex-row lg:col-span-3',
+      pageTitlePanel: 'relative flex min-h-45 h-55 flex-col items-center justify-center rounded-lg bg-[#CDB4DB] border-5 border-black px-8 py-10 sm:col-span-4',
+      navHeaderPanel: 'flex min-h-45 flex-col flex-wrap items-center justify-center gap-4 rounded-lg bg-[#A2D2FF] border-5 border-black gap-x-4 gap-y-3 sm:flex-row lg:col-span-3',
       cardCreationPanel: 'relative flex min-h-45 h-70 flex-col items-center justify-center rounded-lg bg-[#FFC8DD] border-5 border-black px-8 py-10 sm:col-span-5',
-      cardCollectionPanel: 'flex flex-col justify-center rounded-[28px] bg-[#A2D2FF] border-5 border-black shadow-[3px_3px_0_#111] p-9 lg:col-span-3'
+      cardCollectionPanel: 'flex flex-row justify-center rounded-[28px] bg-[#A2D2FF] border-5 border-black shadow-[3px_3px_0_#111] gap-5 p-9 lg:col-span-5'
   };
 
   const comicWording = {
@@ -78,14 +78,14 @@ const DashboardPage = () => {
         <div className={pageForm.panelGrid}>
 
           {/* top left panel, title of dashboard page */}
-          <div className={comicPanels.topLeftPanel}>
+          <div className={comicPanels.pageTitlePanel}>
               <img src={canonBurst} alt="" className={formStyles.titleBurst}/>
               <p className={comicWording.appTitle}>
                   Dashboard</p>
           </div>
 
           {/* top right panel, navigation links */}
-          <div className={comicPanels.topRightPanel}>
+          <div className={comicPanels.navHeaderPanel}>
               {dashboardNavItems.map((x) => (
                   <div key={x.Label} className={comicWording.navHoverLinks}>
                       <SpeechBubble padding='px-6 py-4'>
@@ -105,7 +105,7 @@ const DashboardPage = () => {
           </div>
 
           <div className={comicPanels.cardCollectionPanel}>
-
+        
             {cards.slice(0, 6).map(card => (
               // passs functions and card object as prop
               <CardPreview key={card._id} card={card} onDelete={() => setRefresh(prev => prev + 1)}/>))}

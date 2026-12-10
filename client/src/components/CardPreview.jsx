@@ -29,16 +29,23 @@ const CardPreview = ({card, onDelete}) => {
         }
     };
 
-    return (
-        <div onClick= {() => navigate(`/cards/${card._id}`)} 
-        style = {{cursor : 'pointer'}}>
 
-            <h1>{card.superheroName}</h1>
-            <button onClick={(e) => {
-                e.stopPropagation(); // stops from occuring when card is clicked on
-                handleDelete();
-            }}>Delete Card</button>
-            <img src={card.characterImage} alt="Superhero Name"></img>
+    const cardPreviewLayout = {
+        cardsLayout: 'flex flex-col min-h-70 w-55 rounded-lg bg-white border-4 border-black p-5'
+    };
+
+
+    return (
+        <div className={cardPreviewLayout.cardsLayout}>
+            <div onClick= {() => navigate(`/cards/${card._id}`)} style = {{cursor : 'pointer'}}>
+
+                <h1>{card.superheroName}</h1>
+                <button onClick={(e) => {
+                    e.stopPropagation(); // stops from occuring when card is clicked on
+                    handleDelete();
+                }}>Delete Card</button>
+                <img src={card.characterImage} alt="Superhero Name"></img>
+            </div>
         </div>
     )
 };
