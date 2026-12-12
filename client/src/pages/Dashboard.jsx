@@ -19,6 +19,9 @@ const DashboardPage = () => {
 
     const [cards, setCards] = useState([]);
     const [refresh, setRefresh] = useState(0); // for dashboard to refetch cards after deleting a card
+    const [startIndex, setStartIndex] = useState(0);
+    const cardsPerPage = 3; 
+
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -39,6 +42,27 @@ const DashboardPage = () => {
     fetchData();
   }, [refresh]); // refresh the page after any changes to the cards on dashboard
 
+  // Pages through only three sets of cards to preview to user
+  const handleNext = () => {
+    if (startIndex + cardsPerPage < cards.length) {
+      setStartIndex(prev => prev + cardsPerPage);
+    }
+  };
+
+  // Pages through the previous set of cards to preview to user
+  const handlePrev = () => {
+    if (startIndex - cardsPerPage >= 0) {
+      setStartIndex(prev => prev - cardsPerPage);
+    }
+  };
+
+  const handleDeleteCard = () => {
+    if (startIndex > 0 && startIndex >= cards.length - 1) {
+      setStartIndex(prev => Math.max(0, prev - cardsPerPage));
+    }
+    setRefresh(prev => prev + 1); // trigger a refresh to refetch cards after deletion
+  };
+
   const handleLogout = () => {
     localStorage.removeItem('token');
     localStorage.removeItem('username');
@@ -55,7 +79,7 @@ const DashboardPage = () => {
       pageTitlePanel: 'relative flex min-h-45 h-55 flex-col items-center justify-center rounded-lg bg-[#CDB4DB] border-5 border-black shadow-[3px_3px_0_#111] px-8 py-10 sm:col-span-4',
       navHeaderPanel: 'flex min-h-45 flex-col flex-wrap items-center justify-center gap-4 rounded-lg bg-[#A2D2FF] border-5 border-black shadow-[3px_3px_0_#111] gap-x-4 gap-y-3 sm:flex-row lg:col-span-3',
       cardCreationPanel: 'relative flex min-h-45 h-70 flex-col items-center justify-center rounded-lg bg-[#FFC8DD] border-5 border-black shadow-[3px_3px_0_#111] px-8 py-10 sm:col-span-5',
-      cardCollectionPanel: 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 place-item-center rounded-[28px] bg-[#A2D2FF] border-5 border-black shadow-[3px_3px_0_#111] gap-5 p-9 lg:col-span-5'
+      cardCollectionPanel: 'flex flex-cols-3 place-item-center rounded-[28px] bg-[#A2D2FF] border-5 border-black shadow-[3px_3px_0_#111] gap-5 p-9 lg:col-span-5'
   };
 
   const comicWording = {
@@ -69,7 +93,8 @@ const DashboardPage = () => {
   const formStyles = {
       titleBurst: 'absolute inset-0 h-55 w-full scale-96 object-contain',
       link: 'font-comic font-bold text-black underline hover:text-white',
-      success: 'mb-6 rounded-lg border-4 border-black bg-[#F7E96B] px-4 py-2 font-comic font-bold text-black text-3xl'
+      success: 'mb-6 rounded-lg border-4 border-black bg-[#F7E96B] px-4 py-2 font-comic font-bold text-black text-3xl',
+      cardsPageBtn: 'rounded-lg border-black bg-[#F7E96B] px-5 py-2 font-comic text-2xl font-bold text-black shadow-[3px_3px_0_#111] transition hover:bg-[#FFC8DD] active:translate-y-0.5 disabled:opacity-40 disabled:pointer-events-none'
   };
 
   return (
@@ -99,17 +124,32 @@ const DashboardPage = () => {
 
           {/*Card creation panel*/}
           <div className={comicPanels.cardCreationPanel}>
-            <hi className={comicWording.cardCreationHeader}>Welcome Back, {localStorage.getItem('username')}!</hi>
+            <h2 className={comicWording.cardCreationHeader}>Welcome Back, {localStorage.getItem('username')}!</h2>
             <p className={comicWording.subText}>Your cannons are humming. Ready for the next issue?</p>  
             <button className={formStyles.success} onClick={() => navigate('/create')}>Create a Soundtrack Card</button>
           </div>
-
-          <div className={comicPanels.cardCollectionPanel}>
-        
-            {cards.slice(0, 6).map(card => (
-              // passs functions and card object as prop
-              <CardPreview key={card._id} card={card} onDelete={() => setRefresh(prev => prev + 1)}/>))}
+            
+          {/*Card collection/preview panel */}
+          <div className={comicPanels.cardCollectionPanel}>    
+            {cards.slice(startIndex, startIndex + cardsPerPage).map (card => (
+              <CardPreview key={card._id} card={card} onDelete={handleDeleteCard}/>))}
           </div>
+
+          {cards.length > cardsPerPage && (
+            <div className='flex items-center justify-between pt-2'>
+              <button onClick={handlePrev} disabled={startIndex === 0} className={formStyles.cardsPageBtn}>
+                Prev
+              </button>
+
+              <span className='font-comic text-xl font-bold text-black'>
+                Page {Math.floor(startIndex / cardsPerPage) + 1} of {Math.ceil(cards.length / cardsPerPage)}
+              </span>
+
+              <button onClick={handleNext} disabled={startIndex + cardsPerPage >= cards.length} className={formStyles.cardsPageBtn}>
+                Next
+              </button>
+            </div>
+          )}
 
           <p>You currently have {cards.length} Soundtrack Card(s)</p>
           {cards.length === 0 && <p>You universe is waiting. Create your first Soundtrack Card</p>}
