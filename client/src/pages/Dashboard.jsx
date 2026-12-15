@@ -8,7 +8,7 @@ import SpeechBubble from '../components/SpeechBubble.jsx';
 const dashboardNavItems = [
     {Label: "Profile", to: "/"},
     {Label: "Dashboard", to: "/dashboard"},
-    {Label: "Create", to: "/create"},
+    {Label: "Home", to: "/"},
     {Label: "My Cards", to: "/"},
 ]
 
