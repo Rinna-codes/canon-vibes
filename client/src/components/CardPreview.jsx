@@ -7,6 +7,7 @@ const CardPreview = ({card, onDelete}) => {
 
     const navigate = useNavigate();
 
+    // TODOL: Put the Delete feature on the card viewing page 
     const handleDelete = async () => {
         // get card id to delete 
         try {
@@ -30,21 +31,26 @@ const CardPreview = ({card, onDelete}) => {
     };
 
 
+    // Following the "Card with badge" on Tailwind card example reference
     const cardPreviewLayout = {
-        cardsLayout: 'flex flex-col min-h-70 w-55 rounded-lg bg-white border-4 border-black p-5'
+        cardsLayout: 'flex flex-col min-h-60 w-65 rounded-[28px] bg-white border-4 border-black p-5'
     };
 
 
     return (
         <div className={cardPreviewLayout.cardsLayout}>
             <div onClick= {() => navigate(`/cards/${card._id}`)} style = {{cursor : 'pointer'}}>
+                <figure>
+                    <img src={card.characterImage} alt="Superhero Name" style={{ width: 300, height: '250px', objectFit: 'cover'}}></img>
+                </figure>
 
-                <h1>{card.superheroName}</h1>
-                <button onClick={(e) => {
-                    e.stopPropagation(); // stops from occuring when card is clicked on
-                    handleDelete();
-                }}>Delete Card</button>
-                <img src={card.characterImage} alt="Superhero Name"></img>
+                <div className="card-body">
+                    <h1>{card.superheroName}</h1>
+                    <button onClick={(e) => {
+                        e.stopPropagation(); // stops from occuring when card is clicked on
+                        handleDelete();
+                    }}>Delete Card</button>
+                </div>
             </div>
         </div>
     )
