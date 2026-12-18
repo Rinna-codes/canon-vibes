@@ -33,7 +33,7 @@ const CardPreview = ({card, onDelete}) => {
 
     // Following the "Card with badge" on Tailwind card example reference
     const cardPreviewLayout = {
-        cardsLayout: 'flex flex-col min-h-60 w-65 rounded-[28px] bg-white border-4 border-black p-5'
+        cardsLayout: 'flex flex-col min-h-60 w-65 rounded-[10px] bg-white border-4 border-black p-2'
     };
 
 
@@ -41,7 +41,7 @@ const CardPreview = ({card, onDelete}) => {
         <div className={cardPreviewLayout.cardsLayout}>
             <div onClick= {() => navigate(`/cards/${card._id}`)} style = {{cursor : 'pointer'}}>
                 <figure>
-                    <img src={card.characterImage} alt="Superhero Name" style={{ width: 300, height: '250px', objectFit: 'cover'}}></img>
+                    <img src={card.characterImage} alt="Superhero Name" style={{border: '5px solid black', width: '260px', height: '280px', objectFit: 'cover'}}></img>
                 </figure>
 
                 <div className="card-body">
