@@ -41,11 +41,11 @@ const CardPreview = ({card, onDelete}) => {
         <div className={cardPreviewLayout.cardsLayout}>
             <div onClick= {() => navigate(`/cards/${card._id}`)} style = {{cursor : 'pointer'}}>
                 <figure>
-                    <img src={card.characterImage} alt="Superhero Name" style={{border: '5px solid black', width: '260px', height: '280px', objectFit: 'cover'}}></img>
+                    <img src={card.characterImage} alt="Superhero Name" style={{border: '4px solid black', borderRadius: '10px', width: '260px', height: '280px', objectFit: 'cover'}}></img>
                 </figure>
 
                 <div className="card-body">
-                    <h1>{card.superheroName}</h1>
+                    <h1 className='mt-1 mb-8 font-sans text-base text-black/80'>{card.superheroName}</h1>
                     <button onClick={(e) => {
                         e.stopPropagation(); // stops from occuring when card is clicked on
                         handleDelete();

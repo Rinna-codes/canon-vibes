@@ -132,7 +132,7 @@ const DashboardPage = () => {
           {/*Card collection/preview panel */}
           <div className={comicPanels.cardCollectionPanel}> 
 
-            <div className='grid grid-col sm:grid-cols-2 md:grid-cols-3 place-items-center gap-5 min-w-2xl'>   
+            <div className='grid grid-col sm:grid-cols-2 md:grid-cols-3 place-items-center gap-10 min-w-2xl'>   
               {cards.slice(startIndex, startIndex + cardsPerPage).map (card => (
                 <CardPreview key={card._id} card={card} onDelete={handleDeleteCard}/>))}
             </div>
