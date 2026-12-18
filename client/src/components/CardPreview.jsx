@@ -33,23 +33,25 @@ const CardPreview = ({card, onDelete}) => {
 
     // Following the "Card with badge" on Tailwind card example reference
     const cardPreviewLayout = {
-        cardsLayout: 'flex flex-col min-h-60 w-65 rounded-[10px] bg-white border-4 border-black p-2'
+        cardsLayout: 'flex flex-col min-h-60 w-65 rounded-[10px] bg-[#FFC8DD] border-4 border-black p-2',
+        heroCardTitle: 'absolute -bottom-3 left-3 right-3 z-10 rounded-1xl border-2 border-black bg-[#F7E96B] px-2 py-2 -rotate-2 font-comic text-3xl tracking-wide text-black shadow-[4px_4px_0_#111]'
     };
 
 
     return (
         <div className={cardPreviewLayout.cardsLayout}>
-            <div onClick= {() => navigate(`/cards/${card._id}`)} style = {{cursor : 'pointer'}}>
-                <figure>
-                    <img src={card.characterImage} alt="Superhero Name" style={{border: '4px solid black', borderRadius: '10px', width: '260px', height: '280px', objectFit: 'cover'}}></img>
+            <div onClick= {() => navigate(`/cards/${card._id}`)} className='realtive cursor-pointer w-full'>
+                <figure className='relative'>
+                    <img src={card.characterImage} alt="Superhero Name" style={{border: '4px solid black', borderRadius: '10px', width: '260px', height: '280px', objectFit: 'cover'}}/>
+
+                    <h1 className={cardPreviewLayout.heroCardTitle}>{card.superheroName}</h1>
                 </figure>
 
-                <div className="card-body">
-                    <h1 className='mt-1 mb-8 font-sans text-base text-black/80'>{card.superheroName}</h1>
+                <div className="card-body mt-10">
                     <button onClick={(e) => {
                         e.stopPropagation(); // stops from occuring when card is clicked on
                         handleDelete();
-                    }}>Delete Card</button>
+                    }} className='text-black'>Delete Card</button>
                 </div>
             </div>
         </div>
