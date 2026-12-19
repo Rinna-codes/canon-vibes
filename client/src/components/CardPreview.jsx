@@ -1,5 +1,6 @@
 // <CardPreview card={card} /> // So that each card data will pass through this code
 import { useNavigate } from 'react-router-dom';
+import deleteButton from '../assets/deleteButton.svg';
 
 const CardPreview = ({card, onDelete}) => {
     // displays a card preview 
@@ -51,7 +52,9 @@ const CardPreview = ({card, onDelete}) => {
                     <button onClick={(e) => {
                         e.stopPropagation(); // stops from occuring when card is clicked on
                         handleDelete();
-                    }} className='text-black'>Delete Card</button>
+                        }}>
+                        <img src={deleteButton} alt="" className='w-10 h-10 motion-safe:hover:animate-wiggle'></img>
+                    </button>
                 </div>
             </div>
         </div>
