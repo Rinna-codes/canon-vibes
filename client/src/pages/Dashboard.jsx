@@ -4,13 +4,7 @@ import { useNavigate, Link} from 'react-router-dom';
 import canonBurst from '../assets/canon-vibes-burst.svg';
 import SpeechBubble from '../components/SpeechBubble.jsx';
 
-// TODO: Need to create profile, card collection, and home page and add to dashboard navigation links
-const dashboardNavItems = [
-    {Label: "Profile", to: "/"},
-    {Label: "Dashboard", to: "/dashboard"},
-    {Label: "Home", to: "/"},
-    {Label: "My Cards", to: "/"},
-]
+// TODO: Need to create a card collection and home page and add to dashboard navigation links
 
 const DashboardPage = () => {
     // create a state variable with a empty array 
@@ -68,6 +62,13 @@ const DashboardPage = () => {
     localStorage.removeItem('username');
     navigate('/login');
   };
+  
+  const dashboardNavItems = [
+      {Label: "Dashboard", to: "/dashboard"},
+      {Label: "Home", to: "/"},
+      {Label: "My Cards", to: "/"},
+      {Label: "Log Out", action: handleLogout },
+  ]
 
   const pageForm = {
         webPageGrid: 'bg-white py-12 sm:py-5',
@@ -115,9 +116,19 @@ const DashboardPage = () => {
               {dashboardNavItems.map((x) => (
                   <div key={x.Label} className={comicWording.navHoverLinks}>
                       <SpeechBubble padding='px-6 py-4'>
+                        {x.action ? (
+                          <button
+                          type="button"
+                          onClick={x.action}
+                          className={`${comicWording.navText} cursor-pointer bg-transparent border-none`}>
+
+                            {x.Label}
+                          </button>
+                          ): (
                           <Link to={x.to} className={comicWording.navText}>
                               {x.Label}
                           </Link>
+                          )}
                       </SpeechBubble>
                   </div>
               ))}
@@ -160,8 +171,6 @@ const DashboardPage = () => {
               </div>
             )}
           </div>
-
-          <button onClick={handleLogout}>Log Out</button>
         </div>
       </div>
     </div>
