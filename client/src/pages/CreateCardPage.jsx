@@ -61,7 +61,7 @@ function CreateCardForm() {
             const data = await response.json();
             setSearchResult(data); // saves the several results into the list
         } catch (error) {
-            console.error('Error in fetching the search results, sorry! 😔');
+            console.error('Error in fetching the search results, sorry!');
         }
     };
 
@@ -108,12 +108,39 @@ function CreateCardForm() {
         }
     };
 
-    const handleChange = (e) => { // genaric object handler for all fields
+    const handleChange = (e) => { // generic object handler for all fields
         const {name, value} = e.target; // follows "formData, setFormData"
         setFormData({...formData, [name] : value}); // [name] is dynamic, use whichever field name is updated ONLY
     };
 
     const navigate = useNavigate()
+
+    const handleLogout = () => {
+        localStorage.removeItem('token');
+        localStorage.removeItem('username');
+        navigate('/login');
+    };
+  
+    const NavItems = [
+      {Label: "Dashboard", to: "/dashboard"},
+      {Label: "Home", to: "/"},
+      {Label: "My Cards", to: "/"},
+      {Label: "Log Out", action: handleLogout },
+    ];
+
+    const pageForm = {
+        webPageGrid: 'bg-white py-12 sm:py-5',
+        panelContainer: 'mx-auto max-m-7xl px-6 lg:px-8',
+        panelGrid: 'grid grid-cols-1 gap-3 lg:grid-cols-7'
+    };
+
+    comicPanels = {
+        panalBaseFormat: 'flex flex-col gap-3 rounded-lg border-5 border-black shadow-[3px_3px_0_#111] p-6',
+        pageTitlePanel: 'relative flex h-55 min-h-45 flex-col items-center justify-center rounded-lg bg-[#CDB4DB] border-5 border-black shadow-[3px_3px_0_#111] px-8 py-10 lg:col-span-4',
+        navHeaderPanel: 'flex flex-col min-h-45 flex-wrap items-center justify-center gap-x-4 gap-y-3 rounded-lg bg-[#A2D2FF] border-5 border-black shadow-[3px_3px_0_#111] sm:flex-row lg:col-span-3',
+    };
+
+
 
     return (
         <div>

@@ -64,11 +64,11 @@ const DashboardPage = () => {
   };
   
   const dashboardNavItems = [
-      {Label: "Dashboard", to: "/dashboard"},
+      {Label: "Create", to: "/create", current: true},
       {Label: "Home", to: "/"},
       {Label: "My Cards", to: "/"},
       {Label: "Log Out", action: handleLogout },
-  ]
+  ];
 
   const pageForm = {
         webPageGrid: 'bg-white py-12 sm:py-5',
