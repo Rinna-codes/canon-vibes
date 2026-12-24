@@ -171,7 +171,7 @@ function CreateCardForm() {
                         </h1>
                     </div>
 
-                    {/* top right panel, navigation links */}
+                    {/* Navigation links panel */}
                     <div className={comicPanels.navHeaderPanel}>
                         {navItems.map((item) => (
                             <div key={item.Label} className={comicWording.navHoverLinks}>
@@ -193,6 +193,82 @@ function CreateCardForm() {
                                 </SpeechBubble>
                             </div>
                         ))}
+                    </div>
+
+                    {/* Character search panel */}
+                    <div className={comicPanels.searchCharPanel}>
+                        <input
+                        type="text"
+                        value = {searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        placeholder="Search characers..."
+                        />
+                        <button onClick={handleSearch}>Search</button>
+
+                        {/* Shows the result from query search */}
+                        <ul>
+                            {searchResult.map(character => (
+                                <li key={character.id} onClick={() => handleSelectCharacter(character)}>{character.name}</li>
+                            ))}
+                        </ul>
+                    </div>
+
+                    {/* Selected character panel */}
+                    <div className={comicPanels.charSelectionPanel}>
+                        {formData.superheroName ? (
+                            <div>
+                                <h2> Character Selected: {formData.superheroName}</h2>
+                            </div>
+                        ) : (
+                            <p>No character selected yet.</p>
+                        )}
+                    </div>
+
+                    {/* Music spotify playlist panel */}
+                    <div className={comicPanels.musicPlaylistPanel}>
+                        <input name="spotifyPlaylist"
+                        value = {formData.spotifyPlaylist}
+                        onChange={handleChange}
+                        placeholder="Embedding Spotify Playlist Link"/>
+                    </div>
+
+                    {/* Character details panel */}
+                    <div className={comicPanels.charDetailsPanel}>
+                        <input name="characterVersion"
+                        value = {formData.characterVersion}
+                        onChange={handleChange}
+                        placeholder="Version of Character"/>
+
+                        <input name="characterQuote"
+                        value = {formData.characterQuote}
+                        onChange={handleChange}
+                        placeholder = "Quote for Character"/>
+                    </div>
+
+                    {/* Users notes and review panel */}
+                    <div className={comicPanels.userNotesPanel}>
+                        <textarea name="fanficNotes"
+                        value = {formData.fanficNotes}
+                        onChange={handleChange}
+                        placeholder = "Your Notes"/>
+
+                        <textarea name="personalReview"
+                        value = {formData.personalReview}
+                        onChange={handleChange}
+                        placeholder = "Personal Review"/>
+                    </div>
+
+                    {/* Character poster panel */}
+                    <div className={comicPanels.posterPanel}>
+                        <input name="mediaPoster"
+                        value = {formData.mediaPoster}
+                        onChange={handleChange}
+                        placeholder = "Poster"/>
+                    </div>
+
+                    {/* Submit button */}
+                    <div className={comicPanels.actionPanel}>
+                        <button onClick={handleSubmit}>{id ? 'Update Card' : 'Create Card'}</button>
                     </div>
 
                 </div>
