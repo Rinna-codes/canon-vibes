@@ -134,10 +134,19 @@ function CreateCardForm() {
         panelGrid: 'grid grid-cols-1 gap-3 lg:grid-cols-7'
     };
 
-    comicPanels = {
-        panalBaseFormat: 'flex flex-col gap-3 rounded-lg border-5 border-black shadow-[3px_3px_0_#111] p-6',
+    const panelBaseFormat = 'flex flex-col gap-3 rounded-lg border-5 border-black shadow-[3px_3px_0_#111] p-6';
+
+
+    const comicPanels = {
         pageTitlePanel: 'relative flex h-55 min-h-45 flex-col items-center justify-center rounded-lg bg-[#CDB4DB] border-5 border-black shadow-[3px_3px_0_#111] px-8 py-10 lg:col-span-4',
         navHeaderPanel: 'flex flex-col min-h-45 flex-wrap items-center justify-center gap-x-4 gap-y-3 rounded-lg bg-[#A2D2FF] border-5 border-black shadow-[3px_3px_0_#111] sm:flex-row lg:col-span-3',
+        searchCharacterPanel: `${panelBaseFormat} bg-[#A2D2FF] lg:col-span-4`,
+        characterSelectionPanel: `${panelBaseFormat} bg-[#FFC8DD] lg:col-span-3`,
+        playlistPanel: `${panelBaseFormat} bg-[#CDB4DB] lg:col-span-4`,
+        detailsPanel: `${panelBase} bg-[#BDE0FE] lg:col-span-3`,
+        notesPanel: `${panelBase} bg-[#FFC8DD] lg:col-span-5`,
+        posterPanel: `${panelBase} bg-[#FFAFCC] lg:col-span-2`,
+        actionPanel: `${panelBase} bg-[#F7E96B] lg:col-span-7`
     };
 
 
