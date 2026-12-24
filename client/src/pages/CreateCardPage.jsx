@@ -1,6 +1,7 @@
 import React, {useEffect, useState} from 'react';
-import { useNavigate} from 'react-router-dom';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams, Link } from 'react-router-dom';
+import canonBurst from '../assets/canon-vibes-burst.svg';
+import SpeechBubble from '../components/SpeechBubble.jsx';
 
 function CreateCardForm() {
     const [formData, setFormData] = useState({
@@ -121,7 +122,7 @@ function CreateCardForm() {
         navigate('/login');
     };
   
-    const NavItems = [
+    const navItems = [
       {Label: "Dashboard", to: "/dashboard"},
       {Label: "Home", to: "/"},
       {Label: "My Cards", to: "/"},
@@ -140,71 +141,62 @@ function CreateCardForm() {
     const comicPanels = {
         pageTitlePanel: 'relative flex h-55 min-h-45 flex-col items-center justify-center rounded-lg bg-[#CDB4DB] border-5 border-black shadow-[3px_3px_0_#111] px-8 py-10 lg:col-span-4',
         navHeaderPanel: 'flex flex-col min-h-45 flex-wrap items-center justify-center gap-x-4 gap-y-3 rounded-lg bg-[#A2D2FF] border-5 border-black shadow-[3px_3px_0_#111] sm:flex-row lg:col-span-3',
-        searchCharacterPanel: `${panelBaseFormat} bg-[#A2D2FF] lg:col-span-4`,
-        characterSelectionPanel: `${panelBaseFormat} bg-[#FFC8DD] lg:col-span-3`,
-        playlistPanel: `${panelBaseFormat} bg-[#CDB4DB] lg:col-span-4`,
-        detailsPanel: `${panelBase} bg-[#BDE0FE] lg:col-span-3`,
-        notesPanel: `${panelBase} bg-[#FFC8DD] lg:col-span-5`,
-        posterPanel: `${panelBase} bg-[#FFAFCC] lg:col-span-2`,
-        actionPanel: `${panelBase} bg-[#F7E96B] lg:col-span-7`
+        searchCharPanel: `${panelBaseFormat} bg-[#A2D2FF] lg:col-span-4`,
+        charSelectionPanel: `${panelBaseFormat} bg-[#FFC8DD] lg:col-span-3`,
+        musicPlaylistPanel: `${panelBaseFormat} bg-[#CDB4DB] lg:col-span-4`,
+        charDetailsPanel: `${panelBaseFormat} bg-[#BDE0FE] lg:col-span-3`,
+        userNotesPanel: `${panelBaseFormat} bg-[#FFC8DD] lg:col-span-5`,
+        posterPanel: `${panelBaseFormat} bg-[#FFAFCC] lg:col-span-2`,
+        actionPanel: `${panelBaseFormat} bg-[#F7E96B] lg:col-span-7`
     };
 
-
+    const comicWording = {
+        appTitle: 'relative z-10 -rotate-20 font-comic text-6xl text-white [-webkit-text-stroke:2px_black] text-shadow-[5px_5px_0_#000]',
+        navText: 'text-3xl font-comic text-white transition-colors group-hover:text-black group-focus-within:text-black after:absolute after:inset-0 after:content-[""]',
+        navTextCurrent: 'text-3xl font-comic text-black after:absolute after:inset-0 after:content-[""]',
+        navHoverLinks: 'group relative transition duration-200 ease-out motion-safe:hover:scale-110 motion-safe:focus-within:scale-110 motion-safe:active:scale-95',
+        titleBurst: 'absolute inset-0 h-55 w-full scale-96 object-contain'
+    };
 
     return (
-        <div>
-            <input
-            type="text"
-            value = {searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search characers..."
-            />
-            <button onClick={handleSearch}>Search</button>
+        <div className={pageForm.webPageGrid}>
+            <div className={pageForm.panelContainer}>
+                <div className={pageForm.panelGrid}>
 
-            {/* Shows the result from query search */}
-            <ul>
-                {searchResult.map(character => (
-                    <li key={character.id} onClick={() => handleSelectCharacter(character)}>{character.name}</li>
-                ))}
-            </ul>
+                    {/*Page title panel*/}
+                    <div className={comicPanels.pageTitlePanel}>
+                        <img src={canonBurst} alt="" className={comicWording.titleBurst}/>
+                        <h1 className={comicWording.appTitle}> 
+                            {id ? 'Edit Card' : 'Create Card'}
+                        </h1>
+                    </div>
 
-            {formData.superheroName && (
-                <div>
-                    <h2> Character Selected: {formData.superheroName}</h2>
+                    {/* top right panel, navigation links */}
+                    <div className={comicPanels.navHeaderPanel}>
+                        {navItems.map((item) => (
+                            <div key={item.Label} className={comicWording.navHoverLinks}>
+                                <SpeechBubble padding='px-6 py-4'>
+                                    {item.action ? (
+                                        <button
+                                        type="button"
+                                        onClick={item.action}
+                                        className={`${comicWording.navText} cursor-pointer bg-transparent border-none`}>
+                                            {item.Label}
+                                        </button>
+                                    ) : (
+                                        <Link
+                                        to={item.to}
+                                        className={item.current ? comicWording.navTextCurrent : comicWording.navText}>
+                                            {item.Label}
+                                        </Link>
+                                    )}
+                                </SpeechBubble>
+                            </div>
+                        ))}
+                    </div>
+
                 </div>
-            )}
-
-            <input name="spotifyPlaylist"
-            value = {formData.spotifyPlaylist}
-            onChange={handleChange}
-            placeholder="Embedding Spotify Playlist Link"/>
-
-            <input name="characterVersion"
-            value = {formData.characterVersion}
-            onChange={handleChange}
-            placeholder="Version of Character"/>
-
-            <input name="characterQuote"
-            value = {formData.characterQuote}
-            onChange={handleChange}
-            placeholder = "Quote for Character"/>
-
-            <textarea name="fanficNotes"
-            value = {formData.fanficNotes}
-            onChange={handleChange}
-            placeholder = "Your Notes"/>
-
-            <input name="mediaPoster"
-            value = {formData.mediaPoster}
-            onChange={handleChange}
-            placeholder = "Poster"/>
-
-            <textarea name="personalReview"
-            value = {formData.personalReview}
-            onChange={handleChange}
-            placeholder = "Personal Review"/>
-
-            <button onClick={handleSubmit}>{id ? 'Update Card' : 'Create Card'}</button>
+            </div>
         </div>
     );
 }

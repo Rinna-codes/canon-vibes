@@ -85,7 +85,7 @@ const DashboardPage = () => {
   };
 
   const comicWording = {
-      appTitle: 'relative z-10 -rotate-20 font-comic text-6xl text-white [-webkit-text-stroke:2px_black] text-shadow-[5px_5px_0_#000]',
+      pageTitle: 'relative z-10 -rotate-20 font-comic text-6xl text-white [-webkit-text-stroke:2px_black] text-shadow-[5px_5px_0_#000]',
       navText: 'text-3xl font-comic text-white transition-colors group-hover:text-black group-focus-within:text-black after:absolute after:inset-0 after:content-[""]',
       navHoverLinks: 'group relative transition duration-200 ease-out motion-safe:hover:transition-y-1 motion-safe:hover:scale-110 motion-safe:focus-within:scale-110 motion-safe:active:scale-95',
       cardTitleHeader: 'mb-6 my-3 text-5xl font-comic text-black',
@@ -107,7 +107,7 @@ const DashboardPage = () => {
           {/* top left panel, title of dashboard page */}
           <div className={comicPanels.pageTitlePanel}>
               <img src={canonBurst} alt="" className={formStyles.titleBurst}/>
-              <p className={comicWording.appTitle}>
+              <p className={comicWording.pageTitle}>
                   Dashboard</p>
           </div>
 
